@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodSpace by Blessing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>MoodSpace</h1><p class="sub">BY BLESSING • MOOD + SPACE • PRIVATE • STANDARD • RELIABLE</p>
+<p class="muted">Mood is how you feel. Space is where you share it. No judgement here.</p>
+
+<!-- 1 MOOD -->
+<div class="card">
+<h3 style="margin:0">1. How Are You Feeling? - Your MOOD</h3>
+<p class="muted">Tap your mood.</p>
+<div class="moodGrid">
+<button class="mood" type="button">😊 Happy</button>
+<button class="mood" type="button">😌 Calm</button>
+<button class="mood" type="button">😢 Sad</button>
+<button class="mood" type="button">😡 Angry</button>
+<button class="mood" type="button">😰 Anxious</button>
+<button class="mood" type="button">😩 Tired</button>
+<button class="mood" type="button">💔 Heartbroken</button>
+<button class="mood" type="button">🤯 Overwhelmed</button>
+</div>
+<p id="moodPicked" style="font-weight:700;margin-top:12px">You have not picked a mood yet.</p>
+</div>
+
+<!-- 2 CAMERA -->
+<div class="card">
+<h3 style="margin:0">2. Show Your Face</h3>
+<p class="muted">Open camera, then tap SNAP. Your photo will appear below. It is NOT uploaded.</p>
+<video id="cam" autoplay playsinline muted></video>
+<p id="camMsg" class="muted">Camera is off.</p>
+<div class="row"><button id="openCam" class="btn btn2" type="button">Open Camera</button><button id="snapBtn" class="btn" type="button">📸 SNAP</button></div>
+<img id="snapImg" alt="Your snap will appear here">
+<p id="snapMsg" class="muted"></p>
+<canvas id="canvas" style="display:none"></canvas>
+</div>
+
+<!-- 3 SPACE -->
+<div class="card">
+<h3 style="margin:0">3. Your Space - Share Your Thoughts</h3>
+<p class="muted">Write what is on your mind. This is your SPACE.</p>
+<textarea id="thoughtInput" rows="4" placeholder="Write honestly... e.g. I feel tired today because..."></textarea>
+<button id="shareBtn" class="btn" type="button">Share Thought</button>
+<div id="adageBox"></div>
+<div id="thoughtsList"></div>
+</div>
+
+<!-- 4 THERAPIST AI -->
+<div class="card">
+<h3 style="margin:0">4. Talk To Your Therapist AI</h3>
+<p class="muted">She listens. She cheers you up. She never judges.</p>
+<div class="chat" id="chatBox"><div class="msg aiMsg"><b>Therapist:</b> How are you?</div></div>
+<input id="aiInput" placeholder="Type here... e.g. I'm broke and down">
+<button id="aiBtn" class="btn" type="button" style="margin-top:10px">Talk To Therapist</button>
+<p class="muted" style="margin-top:10px">Try: How are you? / I'm broke and down / Can you advise me / Depression / Sadness / Broke / Heartbroken / Poor / Happy / Thank you</p>
+</div>
+
+<!-- 5 HELPER AI -->
+<div class="card">
+<h3 style="margin:0">5. MoodSpace Helper AI</h3>
+<p class="muted">Ask about the app: camera, exercise, adage, mood, space, privacy.</p>
+<div class="aiBox" id="helperReply">Hi, I'm the Helper. Ask me anything about MoodSpace.</div>
+<input id="helperInput" placeholder="e.g. How does camera work?">
+<button id="helperBtn" class="btn btn2" type="button" style="margin-top:10px">Ask Helper</button>
+</div>
+
+<!-- 6 EXERCISE -->
+<div class="card">
+<h3 style="margin:0">6. Move Your Body</h3>
+<p class="muted" id="exSuggest">Pick a mood first, I will suggest for you.</p>
+<div id="exList"></div>
+<div id="exPlayer">
+<h3 id="exTitle" style="margin:0">Ready</h3>
+<p id="exStep" class="muted">Tap Start below.</p>
+<div class="bar"><div id="exBar"></div></div>
+<p><b id="exTimer" style="font-size:26px">00:00</b> <span class="muted" id="exTotal"></span></p>
+<div class="row"><button id="exPause" class="btn btn2" type="button">Pause</button><button id="exFinish" class="btn" type="button">Finish</button></div>
+<div id="reactionBox" style="display:none;margin-top:14px;text-align:center">
+<p style="margin:0"><b>Your Reaction - How do you feel now?</b></p>
+<p class="muted">Tap one. Be honest.</p>
+<div style="display:flex;gap:8px;justify-content:center">
+<button type="button" class="reactBtn btn2" style="padding:12px;font-size:20px;flex:1">😊<br><span style="font-size:11px">Better</span></button>
+<button type="button" class="reactBtn btn2" style="padding:12px;font-size:20px;flex:1">❤️<br><span style="font-size:11px">Loved</span></button>
+<button type="button" class="reactBtn btn2" style="padding:12px;font-size:20px;flex:1">😌<br><span style="font-size:11px">Calm</span></button>
+<button type="button" class="reactBtn btn2" style="padding:12px;font-size:20px;flex:1">💪<br><span style="font-size:11px">Strong</span></button>
+<button type="button" class="reactBtn btn2" style="padding:12px;font-size:20px;flex:1">😢<br><span style="font-size:11px">Still Sad</span></button>
+</div>
+<p id="reactionMsg" style="font-weight:700;margin-top:10px"></p>
+</div>
+</div>
+</div>
+
+<!-- 7 BREATHING WITH TIMER -->
+<div class="card" style="text-align:center">
+<h3 style="margin:0">7. Breathing Timer</h3>
+<p class="muted">In 4, Hold 4, Out 6 - With Real Timer</p>
+<p id="breathText" style="font-size:22px;font-weight:800">Ready</p>
+<p><b id="breathTimer" style="font-size:32px">00:00</b></p>
+<div class="bar"><div id="breathBar"></div></div>
+<div class="row"><button id="breathBtn" class="btn btn2" type="button">Start Breathing</button><button id="breathStop" class="btn" type="button">Stop</button></div>
+<p id="breathStatus" class="muted"></p>
+</div>
+
+<!-- 8 DANCE THE PAIN AWAY -->
+<div class="card" style="text-align:center">
+<h3 style="margin:0">8. Dance The Pain Away</h3>
+<p class="muted">Don't be sad. I know you are going through a lot but dance the pain away.</p>
+<p id="danceStep" style="font-size:20px;font-weight:800">Ready to dance?</p>
+<p><b id="danceTimer" style="font-size:32px">00:00</b> <span class="muted">/ 03:00</span></p>
+<div class="bar"><div id="danceBar"></div></div>
+<p id="danceMsg" class="muted">Pick your song and move your body. No shame. Just you.</p>
+<div class="row"><button id="danceStart" class="btn" type="button">Start Dancing</button><button id="danceStop" class="btn btn2" type="button">Stop</button></div>
+</div>
+
+<p style="text-align:center;color:#666;font-size:11px;margin-top:20px">MOODSPACE BY BLESSING<br>Your data stays on this phone only. No account. No tracking.</p>
+</div>
+<script src="app.js"></script>
+</body>
+  </html>
